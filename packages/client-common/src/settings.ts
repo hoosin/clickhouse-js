@@ -1621,6 +1621,16 @@ interface ClickHouseHTTPSettings {
    *  Due to each particular session not being shared across the cluster, sessions won't work well in a multi-node environment with a load balancer,
    *  as there will be no guarantee that each consequent request will be received on the same node. */
   session_check: Bool
+  /** When set to `1`, the session associated with `session_id` is closed
+   *  on the server after the request is processed.
+   *  Has no effect if `session_id` is not set. */
+  close_session: Bool
+  /** Arbitrary string used as a key for tracking resource consumption.
+   *  Useful for attributing usage when quotas are not defined per user,
+   *  or to distinguish between several keys belonging to the same user.
+   *  Can also be sent via the `X-ClickHouse-Quota` HTTP header.
+   *  @see https://clickhouse.com/docs/operations/quotas */
+  quota_key: string
 }
 
 export type ClickHouseSettings = Partial<ClickHouseServerSettings> &
