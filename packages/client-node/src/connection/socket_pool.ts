@@ -665,7 +665,8 @@ export class SocketPool {
         request.removeListener('error', onError)
         request.removeListener('close', onClose)
         if (params.abort_signal) {
-          request.removeListener('abort', onAbort)
+          // listener was added via abort_signal.addEventListener — must be removed from the same target
+          params.abort_signal.removeEventListener('abort', onAbort)
         }
       }
 
